@@ -684,8 +684,8 @@ header {
 .footer {
     background: var(--black-2);
     color: var(--white);
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     padding: 28px 60px;
     border-top: 1px solid #2a2a2a;
