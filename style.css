@@ -1137,17 +1137,38 @@ header {
     .contact-container { flex-direction: column; text-align: center; }
     .profile-image { display: none; }
 
-    /* ABOUT */
+       /* ABOUT */
     .aboutme-section {
-        flex-direction: column-reverse;
+        flex-direction: column;
         align-items: center;
+        justify-content: flex-end;
         min-height: auto;
         padding: 40px 24px 0;
-        text-align: center;
     }
-    .aboutme-center { width: 100%; }
-    .aboutme-right img { width: min(280px, 80vw); }
-    .about-info-section { padding: 50px 24px; }
+    .aboutme-section::before { display: none; }
+
+    .aboutme-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        z-index: 1;
+    }
+    .aboutme-center h1 {
+        font-size: 22vw;
+        white-space: nowrap;
+        filter: blur(3px);
+        opacity: 0.4;
+    }
+
+    .aboutme-right { z-index: 2; }
+    .aboutme-right img {
+        display: block;
+        width: min(280px, 80vw);
+        top: 0;
+    }
 
     /* CONTACT PAGE */
     .contact-info-section { padding: 50px 24px; min-height: auto; }
