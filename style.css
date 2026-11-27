@@ -1156,11 +1156,10 @@ header {
         width: 100%;
         z-index: 1;
     }
-    .aboutme-center h1 {
-        font-size: 22vw;
+        .aboutme-center h1 {
+        font-size: 25vw;
         white-space: nowrap;
-        filter: blur(3px);
-        opacity: 0.4;
+        opacity: 0.15;
     }
 
     .aboutme-right { z-index: 2; }
