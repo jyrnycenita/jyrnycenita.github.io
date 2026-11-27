@@ -1144,6 +1144,7 @@ header {
     /* ABOUT */
     .aboutme-section {
         flex-direction: column-reverse;
+        align-items: center;
         min-height: auto;
         padding: 40px 24px 0;
         text-align: center;
