@@ -1165,6 +1165,7 @@ header {
 
     /* FOOTER */
     .footer {
+        display: flex;
         flex-direction: column;
         text-align: center;
         padding: 24px;
