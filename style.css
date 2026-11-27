@@ -1111,7 +1111,7 @@ header {
         justify-content: flex-start;
     }
     .menu ul li a::after { display: none; }
-    .socials { display: none; }
+    .socials { gap: 10px; }
 
     /* HERO */
     .hero {
