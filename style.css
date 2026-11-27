@@ -1111,8 +1111,8 @@ header {
         justify-content: flex-start;
     }
     .menu ul li a::after { display: none; }
-    .socials { gap: 10px; }
-
+    .socials { display: none; }
+   
     /* HERO */
     .hero {
         flex-direction: column-reverse;
