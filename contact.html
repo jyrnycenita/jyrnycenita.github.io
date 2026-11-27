@@ -92,10 +92,11 @@ document.getElementById("contact-form").addEventListener("submit", function(even
                 btn.style.background = '';
                 btn.disabled = false;
             }, 3000);
-        }, () => {
-            btn.textContent = 'Send Message';
-            btn.disabled = false;
-            alert("Failed to send message. Please try again.");
+        }, (error) => {
+    console.error("EmailJS error:", error);
+    btn.textContent = 'Send Message';
+    btn.disabled = false;
+    alert("Failed to send message: " + (error.text || error.message || "Please try again."));
         });
 });
 </script>
