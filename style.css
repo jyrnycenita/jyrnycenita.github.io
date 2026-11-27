@@ -1069,10 +1069,6 @@ header {
         top: 0px;
     }
 
-    .aboutme-right img {
-    transform: translateX( -60px);
-    }
-
     .contact-info-wrapper {
         flex-direction: column;
         text-align: center;
