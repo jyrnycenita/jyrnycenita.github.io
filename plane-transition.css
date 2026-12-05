@@ -1,0 +1,200 @@
+/* ===========================================================
+   PAPER PLANE PAGE TRANSITION
+   Fold -> airplane -> lipad -> lalabas ang bagong panel
+=========================================================== */
+
+/* Takip habang naglo-load ang bagong page (iniiwasan ang flash) */
+html.plane-in::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        repeating-linear-gradient(0deg,  rgba(0,0,0,.06) 0 2px, transparent 2px 4px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,.04) 0 2px, transparent 2px 4px),
+        radial-gradient(circle at 8% 88%,  rgba(232,0,29,.30)  0%, transparent 46%),
+        radial-gradient(circle at 92% 12%, rgba(10,75,255,.34) 0%, transparent 46%),
+        linear-gradient(120deg, #17080b 0%, #120a14 50%, #070b1c 100%);
+    z-index: 99998;
+}
+
+/* ---------- Stage (madilim na background habang may fold) ---------- */
+.plane-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background:
+        repeating-linear-gradient(0deg,  rgba(0,0,0,.06) 0 2px, transparent 2px 4px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,.04) 0 2px, transparent 2px 4px),
+        radial-gradient(circle at 8% 88%,  rgba(232,0,29,.30)  0%, transparent 46%),
+        radial-gradient(circle at 92% 12%, rgba(10,75,255,.34) 0%, transparent 46%),
+        linear-gradient(120deg, #17080b 0%, #120a14 50%, #070b1c 100%);
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: auto;
+}
+.plane-stage.on { opacity: 1; }
+
+/* ---------- Ang papel (snapshot ng kasalukuyang page) ---------- */
+.plane-wrap {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    transform-origin: 50% 50%;
+    will-change: transform;
+    filter: drop-shadow(0 0 2px rgba(232, 0, 29, .7)) drop-shadow(0 18px 30px rgba(0, 0, 0, .6));
+}
+.plane-wrap { transition: filter .4s ease; }
+.plane-wrap.glow {
+    filter: drop-shadow(0 0 3px #ff1f3d) drop-shadow(0 0 10px rgba(232, 0, 29, .85)) drop-shadow(0 0 22px rgba(232, 0, 29, .6)) drop-shadow(0 10px 18px rgba(0, 0, 0, .5));
+}
+.plane-outline {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    overflow: visible;
+    pointer-events: none;
+}
+.plane-outline polygon,
+.plane-outline polyline,
+.plane-outline line {
+    fill: none;
+    stroke: #ff2a45;
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+.plane-sheet {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    will-change: clip-path;
+}
+.plane-snap {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    background: #0a0a0a;
+    color: #fff;
+}
+.plane-snap *,
+.plane-snap *::before,
+.plane-snap *::after {
+    animation: none !important;
+    transition: none !important;
+}
+.plane-snap .loader,
+.plane-snap .scroll-progress,
+.plane-snap .scroll-top,
+.plane-snap .cursor-glow { display: none !important; }
+
+/* Papel na puti na unti-unting tatakip sa snapshot */
+.plane-paper {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background:
+        linear-gradient(135deg, #ffffff 0%, #eceff3 55%, #d9dde3 100%);
+}
+/* Anino ng ilalim na kalahati para magmukhang may tupi */
+.plane-shade {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: linear-gradient(180deg,
+        rgba(0,0,0,0) 0%, rgba(0,0,0,0) 49.5%,
+        rgba(0,0,0,.18) 50%, rgba(0,0,0,.34) 100%);
+}
+.plane-creases {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+}
+.plane-creases line,
+.plane-creases polygon { vector-effect: non-scaling-stroke; }
+
+/* Guhit ng hangin sa likod ng eroplano */
+.plane-trail {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    overflow: visible;
+}
+.plane-trail path {
+    fill: none;
+    stroke: #e6fbff;                 /* maputing-cyan na core, manipis */
+    stroke-width: 2.4;
+    stroke-linecap: butt;
+    stroke-linejoin: round;
+    stroke-dasharray: 16 11;         /* putol-putol na guhit:  ------  */
+}
+/* neon glow: asul na liwanag sa paligid ng manipis na linya (tulad ng larawan) */
+.plane-trail {
+    filter: drop-shadow(0 0 2px #2b8cff)
+            drop-shadow(0 0 6px #0a4bff)
+            drop-shadow(0 0 14px rgba(10, 60, 255, .9))
+            drop-shadow(0 0 28px rgba(10, 60, 255, .6));
+}
+
+/* ---------- Pagpasok sa bagong page ---------- */
+.plane-cover {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background:
+        repeating-linear-gradient(0deg,  rgba(0,0,0,.06) 0 2px, transparent 2px 4px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,.04) 0 2px, transparent 2px 4px),
+        radial-gradient(circle at 8% 88%,  rgba(232,0,29,.30)  0%, transparent 46%),
+        radial-gradient(circle at 92% 12%, rgba(10,75,255,.34) 0%, transparent 46%),
+        linear-gradient(120deg, #17080b 0%, #120a14 50%, #070b1c 100%);
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(circle at var(--px, 0px) var(--py, 100vh), transparent var(--pr, 0px), #000 calc(var(--pr, 0px) + 1px));
+            mask-image: radial-gradient(circle at var(--px, 0px) var(--py, 100vh), transparent var(--pr, 0px), #000 calc(var(--pr, 0px) + 1px));
+}
+.plane-fly {
+    position: fixed;
+    top: 0; left: 0;
+    width: 120px;
+    height: 70px;
+    z-index: 100000;
+    pointer-events: none;
+    will-change: transform;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .5)) drop-shadow(0 0 14px rgba(232, 0, 29, .45));
+}
+.plane-fly svg { width: 100%; height: 100%; display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+    .plane-stage, .plane-cover, .plane-fly { display: none !important; }
+    html.plane-in::before { display: none; }
+}
+
+/* singsing na lumalabas sa pinindot pagdating ng eroplano */
+.plane-ripple {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 2px solid #ff2a45;
+    box-shadow: 0 0 12px #e8001d, 0 0 28px rgba(232, 0, 29, .7), inset 0 0 12px rgba(232, 0, 29, .6);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* particles na sumasabog sa background */
+.plane-fx {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
