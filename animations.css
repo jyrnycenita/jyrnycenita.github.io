@@ -1,15 +1,5 @@
-/* ===========================================================
-   ANIMATIONS LAYER  (idinagdag sa ibabaw ng style.css)
-   - Page loader na may kidlat
-   - Electric crackle canvas sa hero / page banners
-   - Glow pulse sa litrato, glitch sa pangalan
-   - Scroll reveal, tilt cards, cursor glow
-   Lahat ay may fallback para sa prefers-reduced-motion.
-=========================================================== */
-
 html { scroll-padding-top: var(--nav-height); }
 
-/* ---------- PAGE LOADER ---------- */
 .loader {
     position: fixed;
     inset: 0;
@@ -74,7 +64,6 @@ html { scroll-padding-top: var(--nav-height); }
 }
 .aboutme-section, .portfolio-section, .contact-info-section, .contact-section, .hero { position: relative; }
 
-/* ---------- HERO ENTRANCE (isang orchestrated moment) ---------- */
 .js .hero .small-text,
 .js .hero .big-text span,
 .js .hero .hero-tagline,
@@ -91,8 +80,6 @@ body.ready .hero .hero-cta     { animation: heroIn .7s .75s cubic-bezier(.2,.8,.
 body.ready .hero .hero-stats   { animation: heroIn .7s .90s cubic-bezier(.2,.8,.2,1) forwards; }
 @keyframes heroIn { to { opacity: 1; transform: none; } }
 
-
-/* ---------- GLITCH SA PANGALAN (kapag hover) ---------- */
 .glitch { position: relative; display: inline-block; }
 .glitch::before, .glitch::after {
     content: attr(data-text);
@@ -116,7 +103,6 @@ body.ready .hero .hero-stats   { animation: heroIn .7s .90s cubic-bezier(.2,.8,.
     100% { transform: translate(2px, -2px); clip-path: inset(38% 0 28% 0); }
 }
 
-/* ---------- TYPING CARET ---------- */
 .typing-caret::after {
     content: '';
     display: inline-block;
@@ -130,7 +116,6 @@ body.ready .hero .hero-stats   { animation: heroIn .7s .90s cubic-bezier(.2,.8,.
 }
 @keyframes caret { 50% { opacity: 0; } }
 
-/* ---------- SCROLL REVEAL ---------- */
 .reveal {
     opacity: 0;
     transform: translateY(40px) scale(.98);
@@ -139,11 +124,9 @@ body.ready .hero .hero-stats   { animation: heroIn .7s .90s cubic-bezier(.2,.8,.
 }
 .reveal.in { opacity: 1; transform: none; }
 
-/* Section title: red line na lumalaki */
 .section-label::after { transform-origin: left; transform: scaleX(0); transition: transform .8s .2s ease; }
 .section-label.in::after { transform: scaleX(1); }
 
-/* ---------- ICON (SKILL) BOXES ---------- */
 .icon-box img { transition: transform .4s ease, filter .4s ease; }
 .icon-box:hover img { transform: rotate(-8deg) scale(1.18); filter: drop-shadow(0 0 10px var(--red)); }
 .skill::after {
@@ -156,7 +139,6 @@ body.ready .hero .hero-stats   { animation: heroIn .7s .90s cubic-bezier(.2,.8,.
 }
 @keyframes shimmer { to { transform: translateX(100%); } }
 
-/* ---------- 3D TILT + SPOTLIGHT CARDS ---------- */
 .project-box, .service-box, .education-box, .picture-box {
     transform-style: preserve-3d;
     will-change: transform;
@@ -184,7 +166,6 @@ body.ready .hero .hero-stats   { animation: heroIn .7s .90s cubic-bezier(.2,.8,.
 .service-box:hover::before { opacity: 1; }
 .tilting { transition: transform .08s linear, border-color .3s ease, box-shadow .3s ease !important; }
 
-/* ---------- BUTTONS: sweep light ---------- */
 .hero-cta, .contact-btn, .submit-btn, .load-btn { position: relative; overflow: hidden; }
 .hero-cta::before, .contact-btn::before, .submit-btn::before {
     content: '';
@@ -199,7 +180,7 @@ body.ready .hero .hero-stats   { animation: heroIn .7s .90s cubic-bezier(.2,.8,.
 }
 @keyframes sweep { to { left: 140%; } }
 
-/* ---------- NAV ---------- */
+
 header { transition: background-color .3s ease, box-shadow .3s ease, height .3s ease; }
 .scroll-progress {
     position: fixed;
@@ -211,8 +192,6 @@ header { transition: background-color .3s ease, box-shadow .3s ease, height .3s 
     box-shadow: 0 0 12px var(--red);
 }
 
-
-/* ---------- CURSOR GLOW (desktop lang) ---------- */
 .cursor-glow {
     position: fixed;
     top: 0; left: 0;
@@ -228,36 +207,29 @@ header { transition: background-color .3s ease, box-shadow .3s ease, height .3s 
 }
 .cursor-glow.on { opacity: 1; }
 
-/* ---------- ABOUT / PORTFOLIO big ghost text drift ---------- */
 .aboutme-section::before, .portfolio-section::before { animation: ghostDrift 14s ease-in-out infinite; }
 @keyframes ghostDrift {
     0%, 100% { margin-left: -30px; }
     50%      { margin-left: 30px; }
 }
 
-/* ---------- FORM ---------- */
 .form-container input, .form-container textarea { transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease; }
 .form-container input:focus, .form-container textarea:focus { transform: translateX(4px); }
 
-/* ---------- IMAGE VIEWER ---------- */
 .image-viewer[style*="flex"] { animation: viewerIn .3s ease; }
 .image-viewer[style*="flex"] img { animation: zoomIn .4s cubic-bezier(.2,.8,.2,1); }
 @keyframes viewerIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes zoomIn { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-/* ---------- Load-more picture ---------- */
 #thirdPicture[style*="block"] { animation: viewerIn .6s ease, zoomIn .6s cubic-bezier(.2,.8,.2,1); }
 
-/* ---------- PAGE EXIT ---------- */
 body.leaving { animation: pageOut .35s ease forwards; }
 @keyframes pageOut { to { opacity: 0; transform: scale(.985); filter: blur(3px); } }
 
-/* ---------- MOBILE ---------- */
 @media (max-width: 768px) {
     .cursor-glow { display: none; }
 }
 
-/* ---------- REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: .001ms !important;
@@ -270,7 +242,6 @@ body.leaving { animation: pageOut .35s ease forwards; }
     .electric-canvas, .cursor-glow { display: none; }
 }
 
-/* ---------- HERO: mas maliit na espasyo para kita agad ang stats (desktop) ---------- */
 @media (min-width: 769px) {
     .hero { padding-top: 20px; padding-bottom: 20px; }
     .hero-tagline { margin-top: 16px; }
@@ -278,7 +249,6 @@ body.leaving { animation: pageOut .35s ease forwards; }
     .hero-stats { margin-top: 30px; }
 }
 
-/* ---------- SCROLLBAR: itago para sagad sa gilid ang header at lahat ng section ---------- */
 html { scrollbar-width: none; -ms-overflow-style: none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar, ::-webkit-scrollbar {
     display: none;
@@ -286,7 +256,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, ::-webkit-scrollbar {
     height: 0;
 }
 
-/* ---------- CONTACT PAGE: sagad sa ibaba ang litrato, walang space ---------- */
 @media (min-width: 769px) {
     .contact-info-section {
         overflow: hidden;
@@ -301,7 +270,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, ::-webkit-scrollbar {
     .right-contact { right: 40px; }
 }
 
-/* ---------- ABOUT PAGE: puno ang taas ng hero, walang blangkong space sa ibaba ---------- */
 @media (min-width: 769px) {
     .aboutme-section {
         min-height: calc(100vh - var(--nav-height));
@@ -310,11 +278,27 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, ::-webkit-scrollbar {
     .aboutme-center { align-self: center; margin-bottom: 60px; }
 }
 
-/* ---------- ABOUT PAGE: pag nag-scroll sa pinakababa, hindi na kita ang litrato sa taas ---------- */
 @media (min-width: 769px) {
     .about-info-section {
         min-height: calc(100vh - 144px); /* footer (~74px) + 70px na nasa ilalim ng header */
         display: flex;
         align-items: center;
     }
+}
+
+@media (max-width: 768px) {
+    body:has(.about-info-section) {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+    }
+    body:has(.about-info-section) .aboutme-section { flex: 0 0 auto; }
+    body:has(.about-info-section) .about-info-section {
+        flex: 1 0 auto;
+        display: flex;
+        align-items: center;
+    }
+    body:has(.about-info-section) .about-info-container { width: 100%; }
+    body:has(.about-info-section) .footer { flex: 0 0 auto; margin-top: auto; }
 }
