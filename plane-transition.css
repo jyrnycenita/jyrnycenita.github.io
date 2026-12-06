@@ -1,9 +1,3 @@
-/* ===========================================================
-   PAPER PLANE PAGE TRANSITION
-   Fold -> airplane -> lipad -> lalabas ang bagong panel
-=========================================================== */
-
-/* Takip habang naglo-load ang bagong page (iniiwasan ang flash) */
 html.plane-in::before {
     content: "";
     position: fixed;
@@ -17,7 +11,6 @@ html.plane-in::before {
     z-index: 99998;
 }
 
-/* ---------- Stage (madilim na background habang may fold) ---------- */
 .plane-stage {
     position: fixed;
     inset: 0;
@@ -34,7 +27,6 @@ html.plane-in::before {
 }
 .plane-stage.on { opacity: 1; }
 
-/* ---------- Ang papel (snapshot ng kasalukuyang page) ---------- */
 .plane-wrap {
     position: absolute;
     top: 0; left: 0;
@@ -93,7 +85,6 @@ html.plane-in::before {
 .plane-snap .scroll-top,
 .plane-snap .cursor-glow { display: none !important; }
 
-/* Papel na puti na unti-unting tatakip sa snapshot */
 .plane-paper {
     position: absolute;
     inset: 0;
@@ -101,7 +92,6 @@ html.plane-in::before {
     background:
         linear-gradient(135deg, #ffffff 0%, #eceff3 55%, #d9dde3 100%);
 }
-/* Anino ng ilalim na kalahati para magmukhang may tupi */
 .plane-shade {
     position: absolute;
     inset: 0;
@@ -120,7 +110,6 @@ html.plane-in::before {
 .plane-creases line,
 .plane-creases polygon { vector-effect: non-scaling-stroke; }
 
-/* Guhit ng hangin sa likod ng eroplano */
 .plane-trail {
     position: absolute;
     top: 0; left: 0;
@@ -131,13 +120,12 @@ html.plane-in::before {
 }
 .plane-trail path {
     fill: none;
-    stroke: #e6fbff;                 /* maputing-cyan na core, manipis */
+    stroke: #e6fbff;
     stroke-width: 2.4;
     stroke-linecap: butt;
     stroke-linejoin: round;
-    stroke-dasharray: 16 11;         /* putol-putol na guhit:  ------  */
+    stroke-dasharray: 16 11;
 }
-/* neon glow: asul na liwanag sa paligid ng manipis na linya (tulad ng larawan) */
 .plane-trail {
     filter: drop-shadow(0 0 2px #2b8cff)
             drop-shadow(0 0 6px #0a4bff)
@@ -145,7 +133,6 @@ html.plane-in::before {
             drop-shadow(0 0 28px rgba(10, 60, 255, .6));
 }
 
-/* ---------- Pagpasok sa bagong page ---------- */
 .plane-cover {
     position: fixed;
     inset: 0;
@@ -177,7 +164,6 @@ html.plane-in::before {
     html.plane-in::before { display: none; }
 }
 
-/* singsing na lumalabas sa pinindot pagdating ng eroplano */
 .plane-ripple {
     position: absolute;
     width: 110px;
@@ -190,7 +176,6 @@ html.plane-in::before {
     z-index: 3;
 }
 
-/* particles na sumasabog sa background */
 .plane-fx {
     position: absolute;
     inset: 0;
