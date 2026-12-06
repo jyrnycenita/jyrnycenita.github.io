@@ -5,12 +5,9 @@
     const KEY = 'planeIn';
     const NS = 'http://www.w3.org/2000/svg';
 
-    /* ---- hugis: 8 puntos bawat isa para makapag-morph ang clip-path ---- */
     const SHAPES = {
         rect:  [[0,0],[50,0],[100,0],[100,50],[100,100],[50,100],[0,100],[0,50]],
-        // natupi ang kanang sulok -> hugis nose
         fold:  [[0,0],[40,0],[70,25],[100,50],[70,75],[40,100],[0,100],[0,50]],
-        // final: paper dart
         plane: [[2,4],[48,28],[100,48],[100,50],[100,52],[48,72],[2,96],[20,50]]
     };
     const poly = pts => 'polygon(' + pts.map(p => p[0] + '% ' + p[1] + '%').join(',') + ')';
@@ -49,7 +46,6 @@
             snap.appendChild(n.cloneNode(true));
         });
 
-        
         const cloneNodes = Array.from(snap.querySelectorAll('*'));
         const orig = origNodes.filter(n => !n.closest('.plane-stage'));
         const origFiltered = orig.filter(n => !(n.closest('script') || n.tagName === 'SCRIPT'));
@@ -65,11 +61,10 @@
                 try {
                     c.width = o.width; c.height = o.height;
                     c.getContext('2d').drawImage(o, 0, 0);
-                } catch (e) { /* ignore */ }
+                } catch (e) {  }
             }
         }
 
-        
         const header = snap.querySelector('header');
         if (header) {
             header.style.position = 'absolute';
@@ -86,7 +81,6 @@
         svg.setAttribute('viewBox', '0 0 100 100');
         svg.setAttribute('preserveAspectRatio', 'none');
         svg.innerHTML =
-            
             '<polygon class="f1" points="40,0 100,50 70,25" fill="rgba(0,0,0,.16)"/>' +
             '<polygon class="f2" points="40,100 100,50 70,75" fill="rgba(0,0,0,.26)"/>' +
             '<line x1="40" y1="0" x2="100" y2="50" stroke="rgba(0,0,0,.35)" stroke-width="1"/>' +
@@ -97,7 +91,6 @@
         return svg;
     }
 
-    
     function buildOutline() {
         const svg = document.createElementNS(NS, 'svg');
         svg.setAttribute('class', 'plane-outline');
@@ -113,7 +106,6 @@
         return svg;
     }
 
-    
     let busy = false;
 
     function leave(href, cx, cy) {
@@ -143,7 +135,6 @@
         const creases = buildCreases();
         sheet.append(snap, shade, creases);
 
-        
         const dprS = Math.min(window.devicePixelRatio || 1, 2);
         const smokeCv = document.createElement('canvas');
         smokeCv.className = 'plane-smoke';
@@ -153,7 +144,6 @@
         const sctx = smokeCv.getContext('2d');
         sctx.setTransform(dprS, 0, 0, dprS, 0, 0);
 
-        
         const puffImg = document.createElement('canvas');
         puffImg.width = puffImg.height = 64;
         (function () {
@@ -173,8 +163,8 @@
             puffs = puffs.filter(p => now - p.t < p.life);
             for (const p of puffs) {
                 const age = now - p.t, k = age / p.life;
-                const r = p.r0 + (p.r1 - p.r0) * (1 - Math.pow(1 - k, 2));     
-                const a = p.a * Math.min(1, age / 80) * Math.pow(1 - k, 1.6);   
+                const r = p.r0 + (p.r1 - p.r0) * (1 - Math.pow(1 - k, 2));
+                const a = p.a * Math.min(1, age / 80) * Math.pow(1 - k, 1.6);
                 sctx.globalAlpha = a;
                 sctx.drawImage(puffImg, p.x + p.vx * age - r, p.y + p.vy * age - r, r * 2, r * 2);
             }
@@ -184,7 +174,7 @@
 
         const emitSmoke = (x, y, unit) => {
             const now = performance.now();
-            const base = Math.max(0.55, Math.min(1.2, unit / 220));   
+            const base = Math.max(0.55, Math.min(1.2, unit / 220));
             let n = 1;
             if (lastTail) n = Math.max(1, Math.min(40, Math.ceil(Math.hypot(x - lastTail[0], y - lastTail[1]) / 4)));
             for (let i = 1; i <= n; i++) {
@@ -194,8 +184,8 @@
                 const r0 = (3.5 + Math.random() * 3.5) * base;
                 puffs.push({
                     x: px + (Math.random() - 0.5) * 3, y: py + (Math.random() - 0.5) * 3,
-                    vx: (Math.random() - 0.5) * 0.02,                 
-                    vy: -0.006 - Math.random() * 0.014,               
+                    vx: (Math.random() - 0.5) * 0.02,
+                    vy: -0.006 - Math.random() * 0.014,
                     r0, r1: r0 * (4 + Math.random() * 3),
                     a: 0.16 + Math.random() * 0.08,
                     t: now, life: 1300 + Math.random() * 900
@@ -210,13 +200,12 @@
         document.body.style.overflow = 'hidden';
         stage.classList.add('on');
 
-        
-        const T_ZOOM  = 850;    
-        const T_HOLD  = 220;    
-        const T_FOLD1 = 480;    
-        const T_FOLD2 = 500;    
-        const T_SPIN  = 1500;   
-        const T_FLY   = 1100;  
+        const T_ZOOM  = 850;
+        const T_HOLD  = 220;
+        const T_FOLD1 = 480;
+        const T_FOLD2 = 500;
+        const T_SPIN  = 1500;
+        const T_FLY   = 1100;
 
         const ease = 'cubic-bezier(.45,.05,.25,1)';
         const fill = { fill: 'forwards', easing: ease };
@@ -225,45 +214,48 @@
             { clipPath: poly(b), webkitClipPath: poly(b) }
         ];
 
-        
         const s1 = 0.5;
+
+        let mx = 1, my = 1;
+        if (vw / vh < 1.2) {
+            const s2e = s1 * 0.85 * 0.47;
+            const Lt = 0.26 * vw;
+            mx = Lt / (0.98 * vw * s2e);
+            my = Math.min(1, 0.585 * Lt / (0.92 * vh * s2e));
+        }
         wrap.animate([
             { transform: 'translate(0,0) rotate(0deg) scale(1)' },
             { transform: 'translate(0,0) rotate(-1.5deg) scale(' + s1 + ')' }
         ], { duration: T_ZOOM, ...fill });
 
-        
         const tF1 = T_ZOOM + T_HOLD;
         creases.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: tF1, fill: 'forwards' });
         sheet.animate(clipFrames(SHAPES.rect, SHAPES.fold), { duration: T_FOLD1, delay: tF1, ...fill });
         shade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T_FOLD1, delay: tF1, fill: 'forwards' });
 
-        
         const t2 = tF1 + T_FOLD1;
         sheet.animate(clipFrames(SHAPES.fold, SHAPES.plane), { duration: T_FOLD2, delay: t2, ...fill });
         wrap.animate([
             { transform: 'translate(0,0) rotate(-1.5deg) scale(' + s1 + ')' },
-            { transform: 'translate(0,0) rotate(0deg) scale(' + (s1 * 0.85) + ')' }
+            { transform: 'translate(0,0) rotate(0deg) scale(' + (s1 * 0.85 * mx) + ',' + (s1 * 0.85 * my) + ')' }
         ], { duration: T_FOLD2, delay: t2, ...fill });
 
-        
         outline.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, delay: t2 + T_FOLD2 * 0.7, fill: 'forwards' });
         setTimeout(() => wrap.classList.add('glow'), t2 + T_FOLD2 * 0.7);
 
-        
-        const sBig = s1 * 0.85;                 
-        const s2 = sBig * 0.47;                 
-        const sEnd = s2 * 0.45;                 
-        const halfY = 0.46 * vh * s2;           
-        const marg = 0.03 * Math.min(vw, vh);   
-        const rx = Math.max(vw * 0.15, vw / 2 - halfY - marg);   
-        const H = vh / 2 - halfY - marg;                         
-        const ry = Math.max(vh * 0.15, H / 1.2);                 
-        const ey = -ry * 0.2;                   
+        const sBig = s1 * 0.85;
+        const s2 = sBig * 0.47;
+        const sEnd = s2 * 0.45;
+        const halfY = 0.46 * vh * s2 * my;
+        const marg = 0.03 * Math.min(vw, vh);
+        const rx = Math.max(vw * 0.15, vw / 2 - halfY - marg);
+        const H = vh / 2 - halfY - marg;
+        const ry = Math.min(Math.max(vh * 0.15, H / 1.2), rx * 1.6);
+        const ey = -ry * 0.2;
         const deg = r => r * 180 / Math.PI;
         const sm = x => x * x * (3 - 2 * x);
-        const tf = (x, y, rot, sc) => 'translate(' + x + 'px,' + y + 'px) rotate(' + rot + 'deg) scale(' + sc + ')';
-        let prevAng = 0;                        
+        const tf = (x, y, rot, sc) => 'translate(' + x + 'px,' + y + 'px) rotate(' + rot + 'deg) scale(' + (sc * mx) + ',' + (sc * my) + ')';
+        let prevAng = 0;
         const unwrap = a => {
             while (a - prevAng > 180) a -= 360;
             while (a - prevAng < -180) a += 360;
@@ -279,7 +271,6 @@
             return { x, y, a: deg(Math.atan2(dy, dx)) };
         };
 
-       
         const T_LEAD = 620;
         const tLead = t2 + T_FOLD2 + 60;
         const B1 = [[0, 0], [rx * 0.5, 0], [rx, 0], [rx, ey]];
@@ -290,26 +281,24 @@
         }
         wrap.animate(leadFrames, { duration: T_LEAD, delay: tLead, easing: 'ease-in', fill: 'forwards' });
 
-        
         const tLoop = tLead + T_LEAD;
         const loopFrames = [];
         const N = 180;
         for (let i = 0; i <= N; i++) {
-            const u = i / N, phi = Math.PI / 2 + (3 * Math.PI / 2) * u;  
+            const u = i / N, phi = Math.PI / 2 + (3 * Math.PI / 2) * u;
             const x = rx * Math.sin(phi), y = ey + ry * Math.cos(phi);
             const a = unwrap(deg(Math.atan2(-ry * Math.sin(phi), rx * Math.cos(phi))));
             loopFrames.push({ transform: tf(x, y, a, s2), offset: u });
         }
         wrap.animate(loopFrames, { duration: T_SPIN, delay: tLoop, easing: 'linear', fill: 'forwards' });
 
-        
         const t3 = tLoop + T_SPIN;
-        const Ptar = [cx - vw / 2, cy - vh / 2];                          
-        const E0 = [0, ey + ry];                                         
+        const Ptar = [cx - vw / 2, cy - vh / 2];
+        const E0 = [0, ey + ry];
         const E1 = [E0[0] + Math.max(rx * 0.9, Math.hypot(Ptar[0] - E0[0], Ptar[1] - E0[1]) * 0.5), E0[1]];
         const d1 = Math.hypot(Ptar[0] - E1[0], Ptar[1] - E1[1]) || 1;
         const ux = (Ptar[0] - E1[0]) / d1, uy = (Ptar[1] - E1[1]) / d1;
-        const noseEnd = 0.5 * vw * sEnd;                                  
+        const noseEnd = 0.5 * vw * sEnd * mx;
         const E3 = [Ptar[0] - ux * noseEnd, Ptar[1] - uy * noseEnd];
         const E2 = [E3[0] - ux * d1 * 0.3, E3[1] - uy * d1 * 0.3];
         const flyFrames = [];
@@ -322,12 +311,10 @@
         }
         const flight = wrap.animate(flyFrames, { duration: T_FLY, delay: t3, easing: 'cubic-bezier(.3,.1,.6,1)', fill: 'forwards' });
 
-        
         const t0 = performance.now();
-        const tArrive = t3 + T_FLY;              
-        const T_STAY = 900;                       
+        const tArrive = t3 + T_FLY;
+        const T_STAY = 900;
 
-        
         const ripple = document.createElement('div');
         ripple.className = 'plane-ripple';
         ripple.style.left = cx + 'px';
@@ -343,10 +330,10 @@
             const el = performance.now() - t0;
             if (el >= tLead && !done) {
                 if (el >= tArrive) {
-                    done = true;                     
+                    done = true;
                 } else {
                     const m = new DOMMatrix(getComputedStyle(wrap).transform);
-                    const lx = -0.30 * vw;           
+                    const lx = -0.30 * vw;
                     emitSmoke(vw / 2 + m.m41 + m.a * lx, vh / 2 + m.m42 + m.b * lx, Math.hypot(m.a, m.b) * vw);
                 }
             }
@@ -354,20 +341,17 @@
         };
         requestAnimationFrame(tick);
 
-    
         const total = t3 + T_FLY + T_STAY;
         try {
             sessionStorage.setItem(KEY, '1');
             sessionStorage.setItem('planeFrom', (cx / vw).toFixed(4) + ',' + (cy / vh).toFixed(4));
-            sessionStorage.setItem('planeW', String(Math.round(vw * sEnd)));
-        } catch (e) { /* ignore */ }
+            sessionStorage.setItem('planeW', String(Math.round(vw * sEnd * mx)));
+        } catch (e) {  }
         setTimeout(() => { location.href = href; }, total - 80);
 
-       
         flight.finished && flight.finished.catch(() => {});
     }
 
-    
     function enter() {
         const root = document.documentElement;
         let flagged = false;
@@ -384,8 +368,8 @@
             const f = (sessionStorage.getItem('planeFrom') || '').split(',').map(parseFloat);
             if (f.length === 2 && isFinite(f[0]) && isFinite(f[1])) { fx = f[0]; fy = f[1]; }
             sessionStorage.removeItem('planeFrom');
-        } catch (e) { /* ignore */ }
-        const ox = fx * vw, oy = fy * vh;                  
+        } catch (e) {  }
+        const ox = fx * vw, oy = fy * vh;
 
         const cover = document.createElement('div');
         cover.className = 'plane-cover';
@@ -398,13 +382,12 @@
         document.body.append(cover, plane);
         root.classList.remove('plane-in');
 
-        
         const corners = [[0, 0], [vw, 0], [0, vh], [vw, vh]];
         let far = corners[0], fd = 0;
         corners.forEach(c => { const d = Math.hypot(c[0] - ox, c[1] - oy); if (d > fd) { fd = d; far = c; } });
         const vx = (far[0] - ox) / (fd || 1), vy = (far[1] - oy) / (fd || 1);
         const endX = ox + vx * fd * 1.18, endY = oy + vy * fd * 1.18;
-        const nx = -vy, ny = vx;                          
+        const nx = -vy, ny = vx;
         const bow = Math.min(vw, vh) * 0.28;
         const P = [
             [ox, oy],
@@ -421,7 +404,6 @@
             return { x, y, a: Math.atan2(dy, dx) * 180 / Math.PI };
         };
 
-        
         let len = 0;
         for (let i = 1; i <= 60; i++) {
             const a0 = bez((i - 1) / 60), a1 = bez(i / 60);
@@ -431,17 +413,15 @@
         const start = performance.now();
         const W = 120, H = 70;
         let baseSc = 1;
-        try { baseSc = Math.min(2, Math.max(0.5, (parseFloat(sessionStorage.getItem('planeW')) || 120) / 120)); sessionStorage.removeItem('planeW'); } catch (e) { /* ignore */ }
+        try { baseSc = Math.min(2, Math.max(0.3, (parseFloat(sessionStorage.getItem('planeW')) || 120) / 120)); sessionStorage.removeItem('planeW'); } catch (e) {  }
         let maxSeen = 0;
 
         const frame = now => {
             let t = Math.min((now - start) / DUR, 1);
-            const e = 0.5 - Math.cos(Math.PI * t) / 2;                         
+            const e = 0.5 - Math.cos(Math.PI * t) / 2;
             const p = bez(e);
-            
-            const sc = baseSc * (1 + 1.0 * Math.sin(Math.PI * Math.min(1, e * 1.15)));   
+            const sc = baseSc * (1 + 1.0 * Math.sin(Math.PI * Math.min(1, e * 1.15)));
             plane.style.transform = 'translate(' + (p.x - W / 2) + 'px,' + (p.y - H / 2) + 'px) rotate(' + p.a + 'deg) scale(' + sc + ')';
-           
             const d = Math.hypot(p.x - ox, p.y - oy);
             maxSeen = Math.max(maxSeen, d);
             cover.style.setProperty('--pr', (maxSeen * 1.02) + 'px');
@@ -451,7 +431,6 @@
         requestAnimationFrame(frame);
     }
 
-    
     function samePage(url) {
         const norm = p => p.replace(/\/index\.html$/, '/').replace(/\/$/, '');
         return url.origin === location.origin && norm(url.pathname) === norm(location.pathname);
@@ -465,12 +444,12 @@
             let url;
             try { url = new URL(href, location.href); } catch (e) { return; }
             if (url.origin !== location.origin) return;
-            if (samePage(url)) return;            
+            if (samePage(url)) return;
             a.addEventListener('click', e => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                 e.preventDefault();
                 let cx = e.clientX, cy = e.clientY;
-                if (!cx && !cy) {                      
+                if (!cx && !cy) {
                     const r = a.getBoundingClientRect();
                     cx = r.left + r.width / 2; cy = r.top + r.height / 2;
                 }
@@ -479,7 +458,6 @@
         });
     }
 
-    
     window.addEventListener('pageshow', e => {
         if (e.persisted) {
             busy = false;
@@ -496,11 +474,9 @@
     }
 })();
 
-
 (function () {
     'use strict';
 
-    
     const PANELS = [
         '.project-box', '.service-box', '.education-box', '.picture-box',
         '.icon-box', '.about-info-container', '.form-container',
@@ -510,7 +486,6 @@
         '.profile-image', '.contact-img'
     ].join(',');
 
-    
     const PAL = {
         r: { glow: '#ff1f3d', mid: '#ff3b55', core: '#ffffff', flash: '255,40,70' },
         b: { glow: '#0a4bff', mid: '#2b8cff', core: '#e6fbff', flash: '20,100,255' }
@@ -519,7 +494,6 @@
     let canvas, ctx, w = 0, h = 0, dpr = 1, raf = 0;
     let bolts = [], sparks = [], flashes = [];
 
-    /* ---------- jagged na kidlat (midpoint displacement) ---------- */
     function bolt(x1, y1, x2, y2, disp, out) {
         if (disp < 4) { out.push([x2, y2]); return; }
         const mx = (x1 + x2) / 2 + (Math.random() - 0.5) * disp;
@@ -547,9 +521,7 @@
         bolts.push({ pts, branches, life: 1, decay, width, c });
     }
 
-    
     function strike(x, y) {
-        
         makeBolt(x - 40 - Math.random() * 120, -10, x, y, 3, 0.045, true, 'r');
         makeBolt(x + 40 + Math.random() * 120, -10, x, y, 3, 0.045, true, 'b');
 
@@ -614,7 +586,6 @@
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
 
-        // kidlat
         bolts = bolts.filter(b => b.life > 0);
         for (const b of bolts) {
             const f = b.life, pal = PAL[b.c];
@@ -628,13 +599,12 @@
             b.life -= b.decay;
         }
 
-        
         sparks = sparks.filter(s => s.life > 0);
         ctx.shadowBlur = 10;
         for (const s of sparks) {
             const px = s.x, py = s.y;
             s.x += s.vx; s.y += s.vy;
-            s.vx *= 0.96; s.vy = s.vy * 0.96 + 0.22; 
+            s.vx *= 0.96; s.vy = s.vy * 0.96 + 0.22;
             s.life -= s.decay;
             const pal = s.c === 'w' ? null : PAL[s.c];
             ctx.shadowColor = pal ? pal.glow : '#ffffff';
@@ -680,7 +650,6 @@
     });
 })();
 
-
 (function () {
     'use strict';
 
@@ -705,7 +674,6 @@
         a.removeAttribute(HID);
     }
 
-    
     document.addEventListener('pointerover', e => {
         if (e.pointerType !== 'mouse') return;
         const a = linkOf(e.target);
@@ -718,18 +686,16 @@
         if (a && !(e.relatedTarget && a.contains(e.relatedTarget))) show(a);
     }, true);
 
-    
     function go(a, e) {
         let url;
         try { url = new URL(a.getAttribute(HID), location.href); } catch (err) { return; }
         e.preventDefault();
         if (e.ctrlKey || e.metaKey || e.shiftKey || a.target === '_blank') {
-            window.open(url.href, '_blank', 'noopener');      // bagong tab
+            window.open(url.href, '_blank', 'noopener');
         } else {
-            location.href = url.href;                          // parehong tab
+            location.href = url.href;
         }
     }
-
 
     document.addEventListener('click', e => {
         const a = linkOf(e.target);
@@ -737,7 +703,6 @@
         go(a, e);
     });
 
-   
     document.addEventListener('auxclick', e => {
         if (e.button !== 1) return;
         const a = linkOf(e.target);
@@ -745,11 +710,9 @@
         go(a, { ctrlKey: true, preventDefault: () => e.preventDefault() });
     });
 
-   
     const restoreAll = () => document.querySelectorAll('a[' + HID + ']').forEach(show);
     window.addEventListener('blur', restoreAll);
     window.addEventListener('pageshow', restoreAll);
-    
     window.addEventListener('focus', () => {
         if (!window.matchMedia('(hover: hover)').matches) return;
         document.querySelectorAll('a[href]:hover').forEach(hide);
